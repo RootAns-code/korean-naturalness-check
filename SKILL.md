@@ -1,6 +1,6 @@
 ---
 name: korean-naturalness-check
-version: 2.8.3
+version: 2.8.4
 description: Use this skill whenever the user wants to evaluate the naturalness of a Korean blog post or any Korean text — checking for translation-style awkwardness (번역투), magazine-formal tone (매거진투), AI-typical phrasings (AI투), or stiff bureaucratic prose (직역체). Trigger on phrases like "한국어 평가", "자연스러움 검수", "어색한지 봐줘", "이 글 검수", "번역투 점검", "이 본문 평가해줘", or when the user gives a Korean .md file or pastes Korean text and asks for review/checking. Also trigger right after another writing skill finishes producing a draft and the user asks for evaluation. Use this skill instead of attempting naturalness review yourself — LLMs have a known bias toward rating their own output as natural, and this skill provides external statistical signal that catches what self-review misses.
 ---
 
@@ -296,7 +296,7 @@ JSON 결과를 가공해 한국어로 보고합니다. 정규식 패턴은 사�
 | 위치 | 앞 문장 | 판정 |
 |---|---|---|
 | 문단4 1-2 | 방향이 완전히 무너진 건 수요일입니다. | 대상 — 지워도 뒤 문장이 온전 |
-| 문단5 1-2 | 목요일에는 나스닥이 2.78% 올랐습니다. | 아님 — 수치가 사라짐 |
+| 문단5 1-2 | 목요일에는 나스닥이 2.78% 올랐습니다. | 유지 — 재구성문 "목요일에는 나스닥이 2.78% 올랐고, [뒤 문장]"은 별개의 두 사실을 묶어 더 어색함 |
 
 > [lead] / [follow] → [합친 문장]
 
@@ -452,7 +452,7 @@ JSON 결과를 가공해 한국어로 보고합니다. 정규식 패턴은 사�
 
 ### 의심 문장 0건일 때
 
-스크립트가 의심 문장을 0건 반환하면 짧게 보고합니다. 도구의 검출 한계도 함께 안내해 사용자가 OK 결과를 과신하지 않도록 합니다.
+스크립트가 의심 문장을 0건 반환해도 `review_band` 판정과 문단 설계 순회는 그대로 수행합니다. 문장 단위 결과만 짧게 보고하고, 문단 설계 결과는 위 형식의 `## 문단 설계` 섹션으로 이어 적습니다. 도구의 검출 한계도 함께 안내해 사용자가 OK 결과를 과신하지 않도록 합니다.
 
 <example>
 
@@ -469,7 +469,7 @@ JSON 결과를 가공해 한국어로 보고합니다. 정규식 패턴은 사�
 
 등록된 패턴과 코퍼스 결합 신호 범위에서는 뚜렷한 이상이 발견되지 않았습니다.
 
-다만 이 검사의 재현율은 100%가 아니라서 경계선의 어색 문형은 통과할 수 있고, 문장 간 흐름·정보 배열 같은 문맥 자연스러움은 검사 범위 밖입니다. 한 번 직접 읽어보시면 도구가 놓친 부분을 잡을 수 있습니다.
+다만 이 검사의 재현율은 100%가 아니라서 경계선의 어색 문형은 통과할 수 있습니다. 한 번 직접 읽어보시면 도구가 놓친 부분을 잡을 수 있습니다.
 ```
 
 </example>
